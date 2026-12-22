@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOS Dialer</title>
+<style>
+body{background:#000;color:white;font-family:Arial;text-align:center}
+h1{font-size:28px;margin-top:45px}
+#number{font-size:30px;margin:35px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+button{border:0;border-radius:50%;height:70px;font-size:25px;background:#292929;color:white}
+.call{background:#30d158}
+</style>
+</head>
+<body>
+<h1>Phone</h1>
+<div id="number"></div>
+<div class="grid">
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="add('*')">*</button>
+<button onclick="add('0')">0</button>
+<button onclick="add('#')">#</button>
+</div>
+<br>
+<button class="call" onclick="call()">📞</button>
+<button onclick="number.textContent=''">⌫</button>
+<script>
+function add(n){number.textContent+=n}
+function call(){
+if(number.textContent)
+location.href='tel:'+number.textContent;
+}
+</script>
+</body>
+</html>
